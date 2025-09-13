@@ -1,0 +1,12 @@
+body {
+    background: url('/static/images/666.jpg') no-repeat top fixed;
+    
+    background-size: cover; 
+    
+
+    
+}
+
+h1 {
+    color: blue;
+}

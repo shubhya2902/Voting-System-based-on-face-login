@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About | Face Verification Voting System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS (Optional but enhances look) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background-color: #1f1f1f;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            color: #00bcd4;
+            font-weight: bold;
+        }
+
+        .navbar a {
+            color: #cccccc;
+            margin-left: 20px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: #1e1e2f;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00bcd4;
+        }
+
+        h4 {
+            color: #ffd700;
+            margin-top: 30px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            background-color: #1f1f1f;
+            color: #aaaaaa;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-dark navbar-expand-lg ">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Face Verification Voting System</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="justify-content-end mx-5">
+                <div class="collapse navbar-collapse " id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ">
+                        <li class="nav-item mx-2">
+                            <a class="nav-link active" aria-current="page" href="/">Home</a>
+                        </li>
+
+                        <li class="nav-item mx-2">
+                            <a class="nav-link" href="{% url 'user_about' %}">About</a>
+                        </li>
+                        <li class="nav-item mx-2">
+                            <a class="nav-link" href="">contact</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                               aria-expanded="false">
+                                Login
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{% url 'user_login' %}">User Login</a></li>
+
+                                <li><a class="dropdown-item" href="{% url 'admin_login' %}">Admin Login</a></li>
+                            </ul>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Section -->
+    <div class="container">
+        <h2>About Face Verification Voting System</h2>
+
+        <p>
+            The <strong>Face Verification Voting System</strong> is an innovative, secure, and modern web-based platform designed to conduct elections using real-time biometric face recognition. This system ensures transparency and eliminates the risks of duplicate or fraudulent voting.
+        </p>
+
+        <h4>🔧 Project Features</h4>
+        <ul>
+            <li>Secure user registration and login system</li>
+            <li>Biometric face verification before allowing vote</li>
+            <li>Supports multiple election types like Lok Sabha and Vidhan Sabha</li>
+            <li>Area-wise constituency selection and party-based voting</li>
+            <li>Real-time face capture and verification using webcam or image</li>
+            <li>Single-vote enforcement per user</li>
+            <li>Admin dashboard to manage users, votes, and elections</li>
+        </ul>
+
+        <h4>💻 Technology Stack</h4>
+        <ul>
+            <li><strong>Frontend:</strong> HTML5, CSS3, Bootstrap 5, JavaScript</li>
+            <li><strong>Backend:</strong> Python, Django Framework</li>
+            <li><strong>Face Recognition:</strong> OpenCV and face_recognition library</li>
+            <li><strong>Database:</strong> SQLite3 (lightweight and fast)</li>
+        </ul>
+
+        <h4>🔐 Security Measures</h4>
+        <ul>
+            <li>Face verification with real-time detection using pre-trained models</li>
+            <li>CSRF protection for all form submissions</li>
+            <li>Vote casting restricted to verified users only</li>
+        </ul>
+
+        <h4>🎯 Project Objective</h4>
+        <p>
+            Our primary objective is to revolutionize the traditional voting system by integrating biometric face recognition to ensure that only legitimate users can vote, thus reducing human error, impersonation, and enhancing voter trust in digital elections.
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 Face Verification Voting System. All rights reserved.
+    </footer>
+
+    <!-- Optional Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

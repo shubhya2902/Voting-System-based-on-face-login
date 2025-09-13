@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create New Election</title>
+    <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet">
+    <style>
+        body {
+            background-color: #121212;
+            font-family: 'Segoe UI', sans-serif;
+            color: #e0e0e0;
+            padding: 50px 0;
+        }
+        .container {
+            max-width: 700px;
+            background-color: #1f1b24;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00bcd4;
+        }
+        label {
+            font-weight: 600;
+            margin-top: 20px;
+            color: #cccccc;
+        }
+        select, textarea, input {
+            background-color: #2c2c2c;
+            color: #e0e0e0;
+            border: 1px solid #555;
+            padding: 10px;
+            border-radius: 6px;
+        }
+        button {
+            margin-top: 30px;
+            width: 100%;
+            background-color: #4e0d3a;
+            color: white;
+            font-weight: 600;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+        }
+        button:hover {
+            background-color: #6a1b52;
+        }
+    </style>
+</head>
+<body>
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script>
+    {% for message in messages %}
+        swal("{{ message }}");
+    {% endfor %}
+</script>
+
+<div class="container">
+    <h2>Create New Election</h2>
+    <form method="POST" action="{% url 'create_election' %}">
+        {% csrf_token %}
+
+        <label for="election_type"><strong style="font-size:20px;">Election Type</strong></label>
+        <br>
+        <select style="width:500px;" name="election_type" id="election_type" required>
+            <option value="" disabled selected>Select an option</option>
+            <option value="PM">Prime Minister (PM)</option>
+            <option value="MLA">Member of Legislative Assembly (MLA)</option>
+            <option value="Corporator">Corporator</option>
+            <option value="MP">Member of Parliament (MP)</option>
+            <option value="ZP">Zilla Parishad (ZP)</option>
+            <option value="Sarpanch">Sarpanch</option>
+            <option value="President">President</option>
+        </select>
+
+        <br>
+        <br>
+
+
+        <label for="areas"><strong style="font-size:20px;">Areas (comma-separated)</strong></label>
+        <br>
+        <textarea style="width:500px;" id="areas" name="areas" placeholder="e.g., Pune, Mumbai, Nashik" required></textarea>
+
+        <br>
+        <br>
+
+
+        <label for="parties"><strong style="font-size:20px;">Parties (hold Ctrl/Cmd to select multiple)</strong> </label>
+        <br>
+        <select style="width:500px;" name="parties[]" id="parties" multiple required>
+            <option value="BJP">Bharatiya Janata Party (BJP)</option>
+            <option value="INC">Indian National Congress (INC)</option>
+            <option value="NCP-SP">NCP (Sharad Pawar)</option>
+            <option value="NCP-AP">NCP (Ajit Pawar)</option>
+            <option value="SS-UBT">Shiv Sena (Uddhav)</option>
+            <option value="SS-ES">Shiv Sena (Eknath Shinde)</option>
+            <option value="MNS">Maharashtra Navnirman Sena (MNS)</option>
+            <option value="PWP">Peasants and Workers Party (PWP)</option>
+            <option value="VBA">Vanchit Bahujan Aghadi (VBA)</option>
+            <option value="RSP">Rashtriya Samaj Paksha (RSP)</option>
+            <option value="RPI-A">Republican Party (Athawale)</option>
+            <option value="SP">Samajwadi Party (SP)</option>
+            <option value="BVA">Bahujan Vikas Aghadi (BVA)</option>
+        </select>
+
+        <button type="submit">Start Election</button>
+    </form>
+</div>
+</body>
+</html>

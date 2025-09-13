@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vote for Election</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #121212;
+            padding: 40px;
+            margin: 0;
+            color: #ffffff;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00bcd4; /* Royal blue */
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: #1f1b24;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+            cursor: pointer;
+            transition: transform 0.25s ease, background-color 0.3s;
+            border: 1px solid #2e2e2e;
+        }
+
+        .card:hover {
+            transform: scale(1.06);
+            background-color: #2c2a35;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffd700; /* Gold for elegance */
+        }
+
+        form {
+            display: none;
+        }
+
+                        .button-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+                .btn {
+            background-color: #00bcd4;
+            color: #fff;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0097a7;
+        }
+    </style>
+    <script>
+        function submitVote(electionType) {
+            const form = document.getElementById("voteForm");
+            const input = document.getElementById("electionTypeInput");
+            input.value = electionType;
+            form.submit();
+        }
+    </script>
+</head>
+<body>
+
+    <h2>Select Election to Vote</h2>
+
+    <div class="cards-container">
+        <div class="card" onclick="submitVote('PM')">
+            <div class="card-title">Prime Minister (PM)</div>
+        </div>
+        <div class="card" onclick="submitVote('MLA')">
+            <div class="card-title">Member of Legislative Assembly (MLA)</div>
+        </div>
+        <div class="card" onclick="submitVote('MP')">
+            <div class="card-title">Member of Parliament (MP)</div>
+        </div>
+        <div class="card" onclick="submitVote('Corporator')">
+            <div class="card-title">Corporator</div>
+        </div>
+        <div class="card" onclick="submitVote('ZP')">
+            <div class="card-title">Zilla Parishad (ZP)</div>
+        </div>
+        <div class="card" onclick="submitVote('Sarpanch')">
+            <div class="card-title">Sarpanch</div>
+        </div>
+        <div class="card" onclick="submitVote('President')">
+            <div class="card-title">President</div>
+        </div>
+    </div>
+
+    <!-- Hidden form to submit selected election -->
+    <form id="voteForm" method="post" action="{% url 'submit_area1' %}">
+        {% csrf_token %}
+        <input type="hidden" id="electionTypeInput" name="election_type">
+    </form>
+
+    <div class="button-container">
+            <a href="/logout/" class="btn">Logout</a>
+            <a href="/userhome/" class="btn">Home</a>
+        </div>
+
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+    <script>
+        {% for message in messages %}
+            swal("{{ message }}");
+        {% endfor %}
+    </script>
+
+</body>
+</html>
